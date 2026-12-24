@@ -29,6 +29,7 @@ import me.paolino.clusterheadachetracker.fragments.WebModalFragment
 class ClusterHeadacheTrackerApplication : Application() {
     override fun onCreate() {
         super.onCreate()
+        CrashReports.start(this)
 
         // Start out explicitly following the system so the theme bridge component's `{theme: null}` is a no-op
         // instead of a night-mode change that recreates the activity.

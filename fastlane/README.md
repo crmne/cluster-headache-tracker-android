@@ -86,11 +86,12 @@ throwaway debug keys, so their installs must be uninstalled once either way.
 | App activity › Other user-generated content | Yes (notes, feedback answers) | Optional | App functionality |
 | App activity › App interactions | Yes (page views, self-hosted Plausible, no cookies, no stored IP) | Required | Analytics |
 | App info and performance › Diagnostics | Yes (server error reports to our self-hosted Bugsink: the failed request, the account number and username; a failed save can include its health details) | Required | App functionality |
+| App info and performance › Crash logs | Yes (when the app crashes or freezes, to our self-hosted Bugsink: where the code failed, app version, phone model and Android version; no health data, account or device ID) | Required | App functionality |
 
 Not collected: location, contacts, messages, email address, name, phone
 number, financial info, web history, device or advertising IDs, files, audio,
-calendar, crash logs from the app (it has no crash SDK; reports Google
-collects itself don't count).
+calendar. The Sentry SDK makes an ID for each installation; `CrashReports.kt`
+removes it from every report, which keeps device IDs off the list above.
 
 Keep this in step with the Rails app's privacy policy and the iOS app's
 privacy answers (`cluster-headache-tracker-ios`, `fastlane/README.md`).

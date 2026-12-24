@@ -17,6 +17,7 @@ kotlinxSerialization = "1.11.0"
 ktlint = "1.8.0"
 lifecycle = "2.11.0"
 material = "1.14.0"
+sentry = "8.69.1"
 spotless = "8.10.3"
 testCore = "1.7.0"
 testRunner = "1.7.0"
@@ -42,6 +43,8 @@ hotwire-navigation-fragments = { group = "dev.hotwire", name = "navigation-fragm
 junit = { group = "junit", name = "junit", version.ref = "junit" }
 kotlinx-serialization-json = { group = "org.jetbrains.kotlinx", name = "kotlinx-serialization-json", version.ref = "kotlinxSerialization" }
 material = { group = "com.google.android.material", name = "material", version.ref = "material" }
+sentry-android-core = { group = "io.sentry", name = "sentry-android-core", version.ref = "sentry" }
+sentry-android-ndk = { group = "io.sentry", name = "sentry-android-ndk", version.ref = "sentry" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

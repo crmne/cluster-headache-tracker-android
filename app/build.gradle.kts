@@ -26,6 +26,11 @@ val releaseKeystorePath = signingValue("RELEASE_KEYSTORE_PATH")
 // Point a build at another server, e.g. `-PbaseUrl=http://10.0.2.2:3077` for a local Rails app on the emulator host.
 val baseUrl = providers.gradleProperty("baseUrl").orElse("https://clusterheadachetracker.com").get()
 
+// Where the app reports crashes (CrashReports.kt): our own Bugsink. A DSN only lets the app send reports, so it isn't
+// a secret. Debug builds report nothing unless `-PsentryDsn=...` gives them one; an empty one turns release builds off.
+val sentryDsn = providers.gradleProperty("sentryDsn")
+val releaseSentryDsn = "https://ea9a6c19e4c64168a9fcdd76d52af1b6@errors.plenty.is/12"
+
 android {
     namespace = "me.paolino.clusterheadachetracker"
     compileSdk = 37
@@ -71,7 +76,11 @@ android {
     }
 
     buildTypes {
+        debug {
+            buildConfigField("String", "SENTRY_DSN", "\"${sentryDsn.orElse("").get()}\"")
+        }
         release {
+            buildConfigField("String", "SENTRY_DSN", "\"${sentryDsn.orElse(releaseSentryDsn).get()}\"")
             isMinifyEnabled = false
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
@@ -114,6 +123,9 @@ dependencies {
     implementation(libs.hotwire.core)
     implementation(libs.hotwire.navigation.fragments)
     implementation(libs.bridge.components)
+    // Not `sentry-android`, which adds session replay.
+    implementation(libs.sentry.android.core)
+    implementation(libs.sentry.android.ndk)
 
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)

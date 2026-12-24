@@ -10,7 +10,7 @@ Hotwire Native Android shell for the Cluster Headache Tracker web app (https://c
 
 - JDK: use Android Studio's bundled JBR (`export JAVA_HOME=/opt/android-studio/jbr`). AGP doesn't run on newer system JDKs.
 - Android SDK at `~/Android/Sdk` (`local.properties`), compile/target SDK 37, build-tools 37.
-- Gradle 9.8 wrapper, AGP 9.4 (built-in Kotlin), Kotlin 2.4, Hotwire Native 1.3.1, Joe Masilotti's bridge-components v0.14.0 (JitPack).
+- Gradle 9.8 wrapper, AGP 9.4 (built-in Kotlin), Kotlin 2.4, Hotwire Native 1.3.1, Joe Masilotti's bridge-components v0.14.0 (JitPack), Sentry Android SDK 8.69 (`sentry-android-core` and `-ndk`, without its Gradle plugin: release builds aren't minified, so there's no mapping to upload).
 - minSdk 28 (Android 9).
 
 ## Commands
@@ -18,6 +18,7 @@ Hotwire Native Android shell for the Cluster Headache Tracker web app (https://c
 ```bash
 ./gradlew assembleDebug                         # Debug APK against production
 ./gradlew installDebug -PbaseUrl=http://localhost:3078   # Point a build at a local Rails server
+./gradlew installDebug -PsentryDsn=https://...   # Let a debug build report crashes, to a test project
 ./gradlew testDebugUnitTest                     # JVM unit tests
 ./gradlew connectedDebugAndroidTest             # Espresso + UI Automator tests on a device/emulator
 ./gradlew lintDebug detekt spotlessCheck        # Static checks (CI runs these)
@@ -35,6 +36,7 @@ Local server on the emulator: run Rails on a free port, then `adb reverse tcp:30
 - Downloads (`downloads/`): same-host `.pdf`/`.csv` and WebView downloads are fetched with the WebView cookies into `cacheDir/downloads` and opened via FileProvider with a Share option.
 - Widget and shortcuts (`widget/`): Glance `AttackWidget` (live timer while ongoing, days attack-free otherwise), static shortcuts in `res/xml/shortcuts.xml`, dynamic "End attack" shortcut while ongoing. Data only comes from the `widget-status` bridge payload in SharedPreferences (`widget_status`, excluded from backups); widgets never call the server.
 - File uploads (camera + gallery) are handled by Hotwire Native's built-in file chooser.
+- Crash reports (`CrashReports`): release builds send uncaught exceptions, ANRs, native crashes, a lost web view renderer and bridge messages that can't be decoded to our Bugsink (errors.plenty.is); debug builds and tests send nothing without `-PsentryDsn`. This is health data, so reports hold where the code failed and the device, never what was on screen or who used it: no user, installation ID, request, extras or URLs, only the SDK's lifecycle breadcrumbs, and exception messages only for types whose messages describe code (`typesWithSafeMessages`). Turn a Sentry integration off rather than scrub what it sends, never add what a person typed or a bridge payload to a report, and change the README's privacy section, `fastlane/README.md` and the web app's privacy policy with it. `CrashReportsTest` checks all of this.
 
 ## Path configuration
 

@@ -17,6 +17,11 @@ class WebModalFragment : HotwireWebFragment() {
         attachDownloadListener(webView)
     }
 
+    override fun onWebViewDetached(webView: HotwireWebView) {
+        super.onWebViewDetached(webView)
+        reportRendererGone()
+    }
+
     override fun onVisitCompleted(location: String, completedOffline: Boolean) {
         super.onVisitCompleted(location, completedOffline)
         onVisitCompletedForAuthentication(location)

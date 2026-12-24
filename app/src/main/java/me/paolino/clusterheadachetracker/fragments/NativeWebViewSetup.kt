@@ -5,6 +5,7 @@ import dev.hotwire.core.turbo.errors.HttpError
 import dev.hotwire.core.turbo.errors.VisitError
 import dev.hotwire.core.turbo.webview.HotwireWebView
 import dev.hotwire.navigation.fragments.HotwireWebFragment
+import me.paolino.clusterheadachetracker.CrashReports
 import me.paolino.clusterheadachetracker.MainActivity
 import me.paolino.clusterheadachetracker.downloads.FileDownloads
 
@@ -13,6 +14,11 @@ internal fun Fragment.attachDownloadListener(webView: HotwireWebView) {
     webView.setDownloadListener { url, _, contentDisposition, mimeType, _ ->
         activity?.let { FileDownloads.download(it, url, contentDisposition, mimeType) }
     }
+}
+
+/** Hotwire takes the web view away when its renderer crashes or Android stops it, and says so only on the session. */
+internal fun HotwireWebFragment.reportRendererGone() {
+    if (navigator.session.isRenderProcessGone) CrashReports.rendererGone()
 }
 
 internal fun HotwireWebFragment.onVisitCompletedForAuthentication(location: String) {

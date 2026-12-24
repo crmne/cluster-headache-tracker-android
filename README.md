@@ -69,6 +69,15 @@ export JAVA_HOME=/opt/android-studio/jbr
 
 To run against a local Rails server, start it on a free port, run `adb reverse tcp:3078 tcp:3078` and install with `./gradlew installDebug -PbaseUrl=http://localhost:3078`.
 
+Release builds report crashes to our Bugsink; debug builds and tests report nothing. To try reporting, give a debug build the DSN of a test project and crash it:
+
+```bash
+./gradlew installDebug -PsentryDsn=https://key@bugsink.example.com/1
+adb shell am crash me.paolino.clusterheadachetracker
+```
+
+An empty one (`-PsentryDsn=`) builds a release that reports nothing.
+
 ## 📲 Installation
 
 1. Clone the repository:
@@ -94,7 +103,7 @@ Cluster Headache Tracker Android is released under the [GNU General Public Licen
 
 ## 🔒 Privacy
 
-This Android app provides access to the same web application as the browser version, under the same [privacy policy](https://clusterheadachetracker.com/privacy-policy). It contains no analytics, crash reporting or tracking SDK. The attack status shown in the widget stays on the device, is left out of backups, and is removed when you sign out.
+This Android app provides access to the same web application as the browser version, under the same [privacy policy](https://clusterheadachetracker.com/privacy-policy). It contains no analytics or tracking SDK. When the app crashes or freezes, it sends a report to our own error tracker (Bugsink, on our server in Germany) through the Sentry SDK: where the code failed, the app version, and the phone's model and Android version. Reports leave out what you log, the pages you open, your account and anything that identifies your phone. The attack status shown in the widget stays on the device, is left out of backups, and is removed when you sign out.
 
 ## 🍕 Support the Project
 
