@@ -31,7 +31,7 @@ Local server on the emulator: run Rails on a free port, then `adb reverse tcp:30
 
 - `ClusterHeadacheTrackerApplication`: Hotwire config (logger, user agent prefix from `AppUserAgent`: `ClusterHeadacheTracker; platform=android; version=…; build=…;`, plus `store=play;` when Google Play installed the app, so the web app never offers Play installs the GitHub APK), path configuration (bundled `assets/json/path-configuration.json`, remote `/configurations/android_v2.json`), fragment destinations, route decision handlers, bridge components, dynamic color.
 - `MainActivity`: splash screen, edge-to-edge, `HotwireBottomNavigationController` with lazy tabs (Logs, Charts, New action tab, Account, Feedback), auth reset, shortcut/widget deep links (`DeepLinks`, action `OPEN_PATH` + `path` extra, resolved by `AppRoutes.urlForPath`).
-- Fragments: `WebFragment` (`hotwire://fragment/web`) and `WebModalFragment` (`hotwire://fragment/web/modal`, full-screen in the modal context so library bridge components find a `HotwireFragment` toolbar). Both handle 401 → sign-in and attach the download listener.
+- Fragments: `WebFragment` (`hotwire://fragment/web`) shows every screen; the modal context alone makes one a modal, full-screen so library bridge components find a `HotwireFragment` toolbar. `WebModalFragment` (`hotwire://fragment/web/modal`) does the same and stays registered only for installs with a cached older path configuration. Both handle 401 → sign-in and attach the download listener.
 - Bridge components: Joe's core set (alert, form, haptic, menu, review-prompt, search, share, theme, toast), our `button` (`AppButtonComponent`: native print, sign-out and sponsor, decided by `nativeAction`, falling back to `androidImage` and the English title for older servers), `download` (PDF reports), `widget-status` (`connect` stores the payload for the widget/shortcuts; `clear`, sent by signed-out pages, forgets it).
 - Downloads (`downloads/`): same-host `.pdf`/`.csv` and WebView downloads are fetched with the WebView cookies into `cacheDir/downloads` and opened via FileProvider with a Share option.
 - Widget and shortcuts (`widget/`): Glance `AttackWidget` (live timer while ongoing, days attack-free otherwise), static shortcuts in `res/xml/shortcuts.xml`, dynamic "End attack" shortcut while ongoing. Data only comes from the `widget-status` bridge payload in SharedPreferences (`widget_status`, excluded from backups); widgets never call the server.
@@ -40,7 +40,7 @@ Local server on the emulator: run Rails on a free port, then `adb reverse tcp:30
 
 ## Path configuration
 
-Rules merge in order, later rules win, and patterns match path plus query string. Keep `.*` first. The bundled copy mirrors the server's `public/configurations/android_v2.json`; `PathConfigurationTest` checks the important outcomes.
+Rules merge in order, later rules win, and patterns match path plus query string. Keep `.*` first. The bundled copy mirrors the server's `public/configurations/android_v2.json`; `PathConfigurationTest` checks the important outcomes. Released versions read the same file, so don't ask for `hotwire://fragment/web/modal` in it: in v2.1.1 that's a bottom sheet, where bridge components crash.
 
 ## Strings
 

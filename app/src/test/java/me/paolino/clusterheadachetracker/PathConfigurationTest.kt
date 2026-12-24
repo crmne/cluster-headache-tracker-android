@@ -33,7 +33,7 @@ class PathConfigurationTest {
             .forEach { path ->
                 val properties = properties(path)
                 assertEquals(path, "modal", properties["context"])
-                assertEquals(path, "hotwire://fragment/web/modal", properties["uri"])
+                assertEquals(path, "hotwire://fragment/web", properties["uri"])
                 assertEquals(path, "false", properties["pull_to_refresh_enabled"])
             }
     }
@@ -41,7 +41,16 @@ class PathConfigurationTest {
     @Test
     fun signInIsAModal() {
         assertEquals("modal", properties("/users/sign_in")["context"])
+        assertEquals("hotwire://fragment/web", properties("/users/sign_in")["uri"])
         assertEquals("false", properties("/users/sign_in")["pull_to_refresh_enabled"])
+    }
+
+    /** v2.1.1 reads this configuration too, and shows `fragment/web/modal` as a bottom sheet its bridge crashes in. */
+    @Test
+    fun noRuleAsksForTheOldModalFragment() {
+        val uris = rules.mapNotNull { it.getValue("properties").jsonObject["uri"]?.jsonPrimitive?.content }
+
+        assertEquals(setOf("hotwire://fragment/web"), uris.toSet())
     }
 
     @Test
