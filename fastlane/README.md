@@ -29,12 +29,13 @@ Console by hand if you prefer.
 ## Signing
 
 The release key is the "Android Release Keystore" item in 1Password (see the
-main README). Enroll in Play App Signing with that key ("Use my own key",
-exporting it with Google's PEPK tool) rather than one Google generates, so the
-GitHub APK and Google Play builds share a signature and people can move
-between them without uninstalling. Releases up to
-v2.1.1 were another app to Android (`me.paolino.clusterheadachetracker`, signed
-with throwaway debug keys), so they stay beside this one until uninstalled.
+main README). Google Play signs with that key too, since 25 December 2026: it
+was handed over encrypted with Google's PEPK tool ("Provide a copy of your app
+signing key"), so the GitHub APK and Google Play builds share a signature and
+people can move between them without uninstalling. The bundle is uploaded
+signed with the same key. Releases up to v2.1.1 were another app to Android
+(`me.paolino.clusterheadachetracker`, signed with throwaway debug keys), so
+they stay beside this one until uninstalled.
 
 ## Store settings
 
@@ -42,8 +43,7 @@ with throwaway debug keys), so they stay beside this one until uninstalled.
   account. The code keeps the namespace `me.paolino.clusterheadachetracker`.
 - App name: Cluster Headache Tracker. Default language: English (United
   States); add German.
-- App or game: App. Free. Category: Medical. Tags: the closest to health
-  tracking and medication.
+- App or game: App. Free. Category: Medical. Tags: Medical, Health & fitness.
 - Contact email: hello@clusterheadachetracker.com. Website:
   https://clusterheadachetracker.com. Privacy policy:
   https://clusterheadachetracker.com/privacy-policy.
@@ -68,6 +68,9 @@ with throwaway debug keys), so they stay beside this one until uninstalled.
   isn't a medical device and isn't regulated as one; the description says so.
 - **Financial features, government, news, COVID-19**: none.
 - **Data safety**: see below.
+- **AI-made pictures** (asked when saving the store listing): the icon and the
+  feature graphic were made with AI, so they carry Google's label. The
+  screenshots show the real app and don't.
 - **Account deletion**: in-app (Account › Delete account) and on the web at
   https://clusterheadachetracker.com/delete-account.
 
@@ -91,6 +94,9 @@ with throwaway debug keys), so they stay beside this one until uninstalled.
 | App activity › App interactions | Yes (page views, self-hosted Plausible, no cookies, no stored IP) | Required | Analytics |
 | App info and performance › Diagnostics | Yes (server error reports to our self-hosted Bugsink: the failed request and the account number, never the username; a failed save can include its health details) | Required | App functionality |
 | App info and performance › Crash logs | Yes (when the app crashes or freezes, to our self-hosted Bugsink: where the code failed, app version, phone model and Android version; no health data, account or device ID) | Required | App functionality |
+
+The form can be filled in from a file ("Export to CSV", "Import from CSV").
+"Files and docs" stays off: the apps leave the CSV import to the website.
 
 Not collected: location, contacts, messages, email address, name, phone
 number, financial info, web history, device or advertising IDs, files, audio,
