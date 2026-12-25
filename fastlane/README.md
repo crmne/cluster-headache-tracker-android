@@ -68,6 +68,8 @@ they stay beside this one until uninstalled.
   isn't a medical device and isn't regulated as one; the description says so.
 - **Financial features, government, news, COVID-19**: none.
 - **Data safety**: see below.
+- **Trader status**: no, it doesn't apply to this app. It's free, open source
+  work, although the developer account itself is a trader.
 - **AI-made pictures** (asked when saving the store listing): the icon and the
   feature graphic were made with AI, so they carry Google's label. The
   screenshots show the real app and don't.
