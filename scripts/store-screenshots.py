@@ -26,8 +26,9 @@ import subprocess
 import sys
 import time
 
-PACKAGE = "me.paolino.clusterheadachetracker"
-OPEN_PATH = f"{PACKAGE}.action.OPEN_PATH"
+PACKAGE = "com.clusterheadachetracker.app"
+CODE = "me.paolino.clusterheadachetracker"
+OPEN_PATH = f"{CODE}.action.OPEN_PATH"
 
 
 class Device:
@@ -83,10 +84,11 @@ class Device:
         self.shell("input", "keyevent", "66")  # Enter submits the form
 
     def open_path(self, path):
-        self.shell("am", "start", "-a", OPEN_PATH, "-n", f"{PACKAGE}/.MainActivity", "--es", "path", path)
+        self.shell("am", "start", "-a", OPEN_PATH, "-n", f"{PACKAGE}/{CODE}.MainActivity", "--es", "path", path)
 
-    def back(self):
-        self.shell("input", "keyevent", "4")
+    def close(self):
+        """Goes back by touch: a key press makes Android outline whatever has the focus."""
+        self.tap_label("Back")
 
     def demo_status_bar(self):
         self.shell("settings", "put", "global", "sysui_demo_allowed", "1")
@@ -137,46 +139,60 @@ def main():
     device.demo_status_bar()
     device.night_mode(False)
     device.shell("am", "force-stop", PACKAGE)
-    device.shell("am", "start", "-n", f"{PACKAGE}/.MainActivity")
+    device.shell("am", "start", "-n", f"{PACKAGE}/{CODE}.MainActivity")
     if device.wait_for("Sign in", "Headache Logs") == "Sign in":
         device.sign_in(os.environ.get("DEMO_USERNAME", "screenshots"), password)
         device.wait_for("Headache Logs")
     settle()
+    device.tap_label("Headache Logs")  # back to touch after typing, so nothing is outlined
 
+    # The account comes with an attack in progress. The attack screen only shows once
+    # that has ended, so it's last.
     device.open_path("/current_attack")
-    settle(8)
-    device.capture(os.path.join(out, "1_current_attack.png"))
-    device.back()
+    device.wait_for("End attack")
+    settle(3)
+    device.capture(os.path.join(out, "2_current_attack.png"))
+    device.close()
     settle(3)
 
     device.tap_label("Logs")
     settle()
-    device.scroll(2)
-    device.capture(os.path.join(out, "2_logs.png"))
+    device.capture(os.path.join(out, "3_logs.png"))
 
     device.tap_label("Charts")
-    settle(10)
-    device.scroll(4)
-    device.capture(os.path.join(out, "3_charts.png"))
-    device.scroll(3)
-    device.capture(os.path.join(out, "4_treatment.png"))
-
-    device.tap_label("New")
     settle(8)
-    device.capture(os.path.join(out, "5_new_log.png"))
-    device.back()
-    settle(3)
+    device.capture(os.path.join(out, "4_charts.png"))
+    device.scroll(2)
+    device.capture(os.path.join(out, "5_more_charts.png"))
+
+    device.tap_label("Medications")
+    settle()
+    device.capture(os.path.join(out, "6_medications.png"))
 
     device.tap_label("Logs")
     device.open_path("/timeline")
     settle(8)
-    device.capture(os.path.join(out, "6_timeline.png"))
-    device.back()
+    device.capture(os.path.join(out, "7_timeline.png"))
+    device.close()
     settle(3)
 
+    device.open_path("/current_attack")
+    device.wait_for("End attack")
+    device.tap_label("End attack")
+    settle(5)
+    device.shell("am", "force-stop", PACKAGE)
+    device.shell("am", "start", "-n", f"{PACKAGE}/{CODE}.MainActivity")
+    device.wait_for("Headache Logs")
+    settle()
+    device.tap_label("New log")
+    device.wait_for("Tap your pain level")
+    settle(3)
+    device.capture(os.path.join(out, "1_start_attack.png"))
+
+    # The same screen at night
     device.night_mode(True)
     settle(8)
-    device.capture(os.path.join(out, "7_logs_dark.png"))
+    device.capture(os.path.join(out, "8_start_attack_dark.png"))
     device.night_mode(False)
 
 

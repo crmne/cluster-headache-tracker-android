@@ -2,8 +2,9 @@
     <string name="tab_logs">Diario</string>
     <string name="tab_charts">Grafici</string>
     <string name="new_log">Nuova registrazione</string>
+    <string name="navigate_back">Indietro</string>
+    <string name="tab_medications">Farmaci</string>
     <string name="tab_account">Account</string>
-    <string name="tab_feedback">Feedback</string>
 
     <string name="action_log_attack">Registra attacco</string>
     <string name="action_start_attack">Inizia attacco</string>

@@ -2,8 +2,9 @@
     <string name="tab_logs">Registros</string>
     <string name="tab_charts">Gráficos</string>
     <string name="new_log">Nuevo registro</string>
+    <string name="navigate_back">Atrás</string>
+    <string name="tab_medications">Medicamentos</string>
     <string name="tab_account">Cuenta</string>
-    <string name="tab_feedback">Opiniones</string>
 
     <string name="action_log_attack">Registrar crisis</string>
     <string name="action_start_attack">Iniciar crisis</string>

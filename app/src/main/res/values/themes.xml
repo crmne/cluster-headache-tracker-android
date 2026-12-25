@@ -25,7 +25,14 @@
         <item name="colorOutlineVariant">@color/brand_outline_variant</item>
 
         <item name="actionMenuTextAppearance">@style/TextAppearance.ClusterHeadacheTracker.ActionMenu</item>
+        <item name="toolbarStyle">@style/Widget.ClusterHeadacheTracker.Toolbar</item>
         <item name="bottomSheetDialogTheme">@style/ThemeOverlay.ClusterHeadacheTracker.ModalBottomSheet</item>
+    </style>
+
+    <!-- Hotwire's back and close icons are plain black, which disappears in dark mode, and have no name for TalkBack. -->
+    <style name="Widget.ClusterHeadacheTracker.Toolbar" parent="Widget.Material3.Toolbar">
+        <item name="navigationIconTint">?attr/colorOnSurface</item>
+        <item name="navigationContentDescription">@string/navigate_back</item>
     </style>
 
     <!-- Toolbar text buttons (e.g. "Sign Out", "Sponsor") in sentence case like the rest of Material 3. -->
@@ -86,7 +93,7 @@
     <!-- Shown by the AndroidX SplashScreen API until the first frame, then swapped for the app theme. -->
     <style name="Theme.ClusterHeadacheTracker.Starting" parent="Theme.SplashScreen">
         <item name="windowSplashScreenBackground">@color/splash_background</item>
-        <item name="windowSplashScreenAnimatedIcon">@mipmap/ic_launcher_foreground</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
         <item name="postSplashScreenTheme">@style/Theme.ClusterHeadacheTracker</item>
     </style>
 

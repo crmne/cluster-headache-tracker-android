@@ -4,8 +4,9 @@
     <string name="tab_logs">Logs</string>
     <string name="tab_charts">Charts</string>
     <string name="new_log">New log</string>
+    <string name="navigate_back">Back</string>
+    <string name="tab_medications">Medications</string>
     <string name="tab_account">Account</string>
-    <string name="tab_feedback">Feedback</string>
 
     <string name="action_log_attack">Log attack</string>
     <string name="action_start_attack">Start attack</string>

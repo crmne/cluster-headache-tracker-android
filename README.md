@@ -53,7 +53,7 @@ RELEASE_KEY_PASSWORD="op://cluster-headache-tracker/Android Release Keystore/pas
 rm /tmp/release.keystore
 ```
 
-Releases up to v2.1.1 were signed with throwaway debug keys that changed from build to build, so moving from one of those APKs to a later one, or to Google Play, takes uninstalling it first.
+Releases up to v2.1.1 were signed with throwaway debug keys that changed from build to build, and were called `me.paolino.clusterheadachetracker`, a name Google Play says is already in use. Later releases are `com.clusterheadachetracker.app`, on Google Play too, so they install beside those old ones: sign in to the new app, then uninstall the old one.
 
 ## 🛒 Google Play
 
@@ -73,7 +73,7 @@ Release builds report crashes to our Bugsink; debug builds and tests report noth
 
 ```bash
 ./gradlew installDebug -PsentryDsn=https://key@bugsink.example.com/1
-adb shell am crash me.paolino.clusterheadachetracker
+adb shell am crash com.clusterheadachetracker.app
 ```
 
 An empty one (`-PsentryDsn=`) builds a release that reports nothing.

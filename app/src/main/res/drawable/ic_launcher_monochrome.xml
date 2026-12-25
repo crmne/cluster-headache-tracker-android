@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One colour, for launchers that tint icons. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="1536"
+    android:viewportHeight="1536">
+    <group
+        android:translateX="256"
+        android:translateY="256">
+        <path
+            android:fillColor="#FFFFFF"
+            android:fillType="evenOdd"
+            android:pathData="M 560 150 C 762 150 884 288 884 456 C 884 566 838 634 812 704 C 788 772 806 930 866 1080 L 960 1320 L 484 1320 L 484 1080 C 484 1000 478 924 456 876 C 444 850 424 842 392 844 C 344 847 304 850 280 828 C 254 804 262 772 262 744 C 262 726 248 720 243 706 C 238 692 248 684 247 672 C 246 660 230 654 230 638 C 230 622 244 612 238 598 C 230 580 190 578 183 554 C 177 532 208 506 226 476 C 244 446 248 428 250 398 C 262 254 384 150 560 150 Z M 288 462 a 110 110 0 1 0 220 0 a 110 110 0 1 0 -220 0 Z" />
+    </group>
+</vector>

@@ -27,7 +27,7 @@
     <!-- Widget text drawn through RemoteViews (the live timer), resolved by the launcher in light or dark. -->
     <color name="widget_on_surface">@color/brand_on_surface</color>
 
-    <color name="splash_background">#2B3858</color>
+    <color name="splash_background">#4F46E5</color>
     <!-- The web app's page background (daisyUI base-200), shown by the web view before a page paints. -->
     <color name="page_background">#F8F7FF</color>
 </resources>

@@ -1,0 +1,133 @@
+# Takes the Google Play screenshots on a phone and a tablet emulator, from the
+# Rails app's main branch with a made-up patient. Run it by hand (Actions >
+# Store screenshots), then copy the images it keeps into
+# fastlane/metadata/android/en-US/images. It also runs the instrumented tests.
+name: Store screenshots
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [store-screenshots]
+
+permissions:
+  contents: read
+
+jobs:
+  screenshots:
+    name: ${{ matrix.kind }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { kind: phoneScreenshots, device: pixel_9 }
+          - { kind: tenInchScreenshots, device: pixel_tablet }
+
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: cluster_headache_tracker
+          POSTGRES_PASSWORD: screenshots
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd="pg_isready"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=3
+
+    env:
+      RAILS_ENV: development
+      DATABASE_URL: postgresql://cluster_headache_tracker:screenshots@localhost:5432/screenshots
+      SECRET_KEY_BASE: screenshots
+      # A throwaway server on this machine, with made-up data only
+      DEMO_USERNAME: screenshots
+      DEMO_PASSWORD: made-up-screenshots-1
+      DEMO_TIME_ZONE: UTC
+      IMAGE: system-images;android-36;google_apis;x86_64
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: android
+
+      - uses: actions/checkout@v4
+        with:
+          repository: crmne/cluster-headache-tracker
+          path: web
+
+      - uses: actions/setup-java@v4
+        with:
+          java-version: "21"
+          distribution: temurin
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: 4.0.9
+          working-directory: web
+          bundler-cache: true
+
+      - name: Start the Rails app
+        working-directory: web
+        run: |
+          # Throwaway keys: the real ones are in credentials this machine can't read
+          cat > config/initializers/zz_screenshot_keys.rb <<'RUBY'
+          ActiveRecord::Encryption.configure(primary_key: "screenshots-primary-key-0123456789",
+            deterministic_key: "screenshots-deterministic-key-01234", key_derivation_salt: "screenshots-salt-0123456789012345")
+          RUBY
+          sudo apt-get update -q && sudo apt-get install -qy --no-install-recommends libvips42t64 > /dev/null
+          npm install --no-audit --no-fund
+          bin/rails db:create db:schema:load tailwindcss:build
+          DEMO_ONGOING_ATTACK=1 bin/rails demo:reset
+          nohup bin/rails server -p 3078 > "$RUNNER_TEMP/rails.log" 2>&1 &
+          curl -fsS --retry 60 --retry-delay 1 --retry-connrefused -o /dev/null http://localhost:3078/up
+
+      - name: Build the app
+        working-directory: android
+        run: ./gradlew assembleDebug assembleDebugAndroidTest -PbaseUrl=http://localhost:3078
+
+      - name: Start the emulator
+        id: emulator
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/emulator:$ANDROID_HOME/platform-tools:$PATH"
+          export ANDROID_AVD_HOME="$HOME/.android/avd" # where avdmanager and the emulator otherwise disagree
+          mkdir -p "$ANDROID_AVD_HOME"
+          yes | sdkmanager --install emulator platform-tools "$IMAGE" > /dev/null
+          echo no | avdmanager create avd -n store -k "$IMAGE" -d "${{ matrix.device }}" --force
+          nohup emulator -avd store -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 4096 > "$RUNNER_TEMP/emulator.log" 2>&1 &
+          timeout 600 adb wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done'
+          adb reverse tcp:3078 tcp:3078
+          adb shell wm size
+
+      - name: Take the screenshots
+        working-directory: android
+        run: |
+          export PATH="$ANDROID_HOME/platform-tools:$PATH"
+          adb install -r app/build/outputs/apk/debug/app-debug.apk
+          scripts/store-screenshots.py emulator-5554 ${{ matrix.kind }}
+
+      - name: Keep the screen it stopped on
+        if: failure() && steps.emulator.outcome == 'success'
+        run: |
+          mkdir -p "$RUNNER_TEMP/stopped"
+          timeout 30 "$ANDROID_HOME/platform-tools/adb" exec-out screencap -p > "$RUNNER_TEMP/stopped/screen.png" || true
+          timeout 30 "$ANDROID_HOME/platform-tools/adb" logcat -d -b crash > "$RUNNER_TEMP/stopped/crash.txt" || true
+
+      - name: Run the instrumented tests
+        if: always() && steps.emulator.outcome == 'success'
+        working-directory: android
+        run: ./gradlew connectedDebugAndroidTest -PbaseUrl=http://localhost:3078
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ matrix.kind }}
+          path: |
+            android/fastlane/metadata/android/en-US/images/${{ matrix.kind }}
+            ${{ runner.temp }}/stopped
+            ${{ runner.temp }}/rails.log
+            ${{ runner.temp }}/emulator.log

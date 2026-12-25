@@ -19,14 +19,14 @@ object MainTabs {
             AppRoutes.chartsUrl,
         ),
         Tab(
+            "medications",
+            ShellTab(R.string.tab_medications, R.drawable.ic_tab_medications, R.id.medications_navigator_host),
+            AppRoutes.medicationsUrl,
+        ),
+        Tab(
             "account",
             ShellTab(R.string.tab_account, R.drawable.ic_tab_account, R.id.account_navigator_host),
             AppRoutes.accountUrl,
-        ),
-        Tab(
-            "feedback",
-            ShellTab(R.string.tab_feedback, R.drawable.ic_tab_feedback, R.id.feedback_navigator_host),
-            AppRoutes.feedbackUrl,
         ),
     )
 

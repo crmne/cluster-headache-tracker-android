@@ -34,13 +34,13 @@
             android:visibility="gone" />
 
         <FrameLayout
-            android:id="@+id/account_navigator_host"
+            android:id="@+id/medications_navigator_host"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:visibility="gone" />
 
         <FrameLayout
-            android:id="@+id/feedback_navigator_host"
+            android:id="@+id/account_navigator_host"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:visibility="gone" />

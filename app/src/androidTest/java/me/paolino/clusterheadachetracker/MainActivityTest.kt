@@ -22,8 +22,8 @@ class MainActivityTest {
                 val expected = listOf(
                     R.string.tab_logs,
                     R.string.tab_charts,
+                    R.string.tab_medications,
                     R.string.tab_account,
-                    R.string.tab_feedback,
                 )
                     .map(activity::getString)
                 assertEquals(expected, labels)

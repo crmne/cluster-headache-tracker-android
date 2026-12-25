@@ -4,11 +4,11 @@ plugins {
     alias(libs.plugins.kotlin.serialization)
 }
 
-val appVersionName = providers.gradleProperty("releaseVersionName").orElse("2.1.1").get()
+val appVersionName = providers.gradleProperty("releaseVersionName").orElse("2.2.0").get()
 val appVersionCode =
     providers
         .gradleProperty("releaseVersionCode")
-        .orElse("20101")
+        .orElse("20200")
         .get()
         .toInt()
 
@@ -41,7 +41,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "me.paolino.clusterheadachetracker"
+        applicationId = "com.clusterheadachetracker.app"
         minSdk = 28
         targetSdk = 37
         versionCode = appVersionCode

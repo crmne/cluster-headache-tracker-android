@@ -9,8 +9,8 @@ object AppRoutes {
     val logsUrl = "${AppConfig.BASE_URL}/headache_logs"
     val chartsUrl = "${AppConfig.BASE_URL}/charts"
     val newHeadacheLogUrl = "${AppConfig.BASE_URL}/headache_logs/new"
+    val medicationsUrl = "${AppConfig.BASE_URL}/medications"
     val accountUrl = "${AppConfig.BASE_URL}/settings"
-    val feedbackUrl = "${AppConfig.BASE_URL}/feedback"
     val signInUrl = "${AppConfig.BASE_URL}/users/sign_in"
 
     private val authenticationPaths = setOf(

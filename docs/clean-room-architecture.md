@@ -4,7 +4,7 @@
 
 Rebuild the Android shell around the current Hotwire Native stack and Joe Masilotti's Bridge Components libraries while preserving the existing product contract:
 
-- Material 3's floating toolbar with `Logs`, `Charts`, `Account`, and `Feedback`, and `New log` as the floating action button beside it (it was a bottom tab bar with a centered `New` tab until October 2026)
+- Material 3's floating toolbar with `Logs`, `Charts`, `Medications`, and `Account`, and `New log` as the floating action button beside it (it was a bottom tab bar with a centered `New` tab until October 2026)
 - Modal authentication
 - Shell-wide reset after authentication changes
 - Native bridge support from Joe's public and PRO libraries
@@ -76,8 +76,8 @@ The tabs:
 
 1. `Logs` -> `/headache_logs`
 2. `Charts` -> `/charts`
-3. `Account` -> `/settings`
-4. `Feedback` -> `/feedback`
+3. `Medications` -> `/medications`
+4. `Account` -> `/settings`
 
 They sit in Material 3's floating toolbar (`FloatingToolbarLayout`), driven by `shell/TabShell.kt` instead of `HotwireBottomNavigationController`, which only drives a `BottomNavigationView`. `TabShell` adds a tab's navigator host the first time the tab shows, so launching loads one page, and Android restores the hosts it added with the activity, so a theme change never brings a tab back blank. The same class is in Chat with Work's Android app; keep them in step.
 

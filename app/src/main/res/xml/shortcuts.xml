@@ -8,7 +8,7 @@
         android:shortcutLongLabel="@string/shortcut_log_attack_long">
         <intent
             android:action="me.paolino.clusterheadachetracker.action.OPEN_PATH"
-            android:targetPackage="me.paolino.clusterheadachetracker"
+            android:targetPackage="com.clusterheadachetracker.app"
             android:targetClass="me.paolino.clusterheadachetracker.MainActivity">
             <extra android:name="path" android:value="/headache_logs/new?quick=1" />
         </intent>
@@ -21,7 +21,7 @@
         android:shortcutLongLabel="@string/shortcut_current_attack_long">
         <intent
             android:action="me.paolino.clusterheadachetracker.action.OPEN_PATH"
-            android:targetPackage="me.paolino.clusterheadachetracker"
+            android:targetPackage="com.clusterheadachetracker.app"
             android:targetClass="me.paolino.clusterheadachetracker.MainActivity">
             <extra android:name="path" android:value="/current_attack" />
         </intent>

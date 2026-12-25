@@ -11,7 +11,8 @@ Console by hand if you prefer.
   graphic, phone screenshots (1080×2424) and 10-inch tablet screenshots
   (2560×1600). They show the real app on an emulator, taken by
   `scripts/store-screenshots.py` from a local server holding a synthetic
-  account. Never take them from a real account.
+  account. The "Store screenshots" workflow does that on GitHub's machines:
+  run it by hand and copy its images here. Never take them from a real account.
 
 ## Before each release
 
@@ -31,11 +32,14 @@ The release key is the "Android Release Keystore" item in 1Password (see the
 main README). Enroll in Play App Signing with that key ("Use my own key",
 exporting it with Google's PEPK tool) rather than one Google generates, so the
 GitHub APK and Google Play builds share a signature and people can move
-between them without uninstalling. Releases up to v2.1.1 were signed with
-throwaway debug keys, so their installs must be uninstalled once either way.
+between them without uninstalling. Releases up to
+v2.1.1 were another app to Android (`me.paolino.clusterheadachetracker`, signed
+with throwaway debug keys), so they stay beside this one until uninstalled.
 
 ## Store settings
 
+- Package name: `com.clusterheadachetracker.app`, in the Plenty Labs developer
+  account. The code keeps the namespace `me.paolino.clusterheadachetracker`.
 - App name: Cluster Headache Tracker. Default language: English (United
   States); add German.
 - App or game: App. Free. Category: Medical. Tags: the closest to health
@@ -70,7 +74,7 @@ throwaway debug keys, so their installs must be uninstalled once either way.
 ## Data safety
 
 - Does the app collect or share user data? Yes, collects. Shares: no. Our
-  host, error tracker and email provider (Forward Email, for sign-up and
+  host, error tracker and email provider (Amazon SES, for sign-up and
   feedback notices) process data on our behalf, which Google doesn't count as
   sharing.
 - Is all collected data encrypted in transit? Yes (HTTPS only; release builds
@@ -85,7 +89,7 @@ throwaway debug keys, so their installs must be uninstalled once either way.
 | Photos and videos › Photos | Yes | Optional | App functionality |
 | App activity › Other user-generated content | Yes (notes, feedback answers) | Optional | App functionality |
 | App activity › App interactions | Yes (page views, self-hosted Plausible, no cookies, no stored IP) | Required | Analytics |
-| App info and performance › Diagnostics | Yes (server error reports to our self-hosted Bugsink: the failed request, the account number and username; a failed save can include its health details) | Required | App functionality |
+| App info and performance › Diagnostics | Yes (server error reports to our self-hosted Bugsink: the failed request and the account number, never the username; a failed save can include its health details) | Required | App functionality |
 | App info and performance › Crash logs | Yes (when the app crashes or freezes, to our self-hosted Bugsink: where the code failed, app version, phone model and Android version; no health data, account or device ID) | Required | App functionality |
 
 Not collected: location, contacts, messages, email address, name, phone
