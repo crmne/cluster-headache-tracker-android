@@ -172,7 +172,7 @@ def main():
     device.tap_label("Logs")
     device.open_path("/timeline")
     settle(8)
-    device.capture(os.path.join(out, "7_timeline.png"))
+    device.capture(os.path.join(out, "7_everything.png"))
     device.close()
     settle(3)
 
